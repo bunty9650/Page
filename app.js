@@ -187,13 +187,11 @@ function initMockDashboard() {
 /* ==========================================
    2. Interactive Multi-Step Form Controller
    ========================================== */
+/* ==========================================
+   2. Interactive Form Controller (Single-Step)
+   ========================================== */
 function initFormController() {
-  const step1 = document.getElementById('form-step-1');
-  const step2 = document.getElementById('form-step-2');
   const form = document.getElementById('waitlist-form');
-  
-  const btnNext = document.getElementById('btn-goto-step2');
-  const btnBack = document.getElementById('btn-back-step1');
   const btnSubmit = document.getElementById('btn-submit-form');
   const spinner = document.getElementById('form-spinner');
   
@@ -201,10 +199,6 @@ function initFormController() {
   const userEmailInput = document.getElementById('user-email');
   const userPhoneInput = document.getElementById('user-phone');
   const userLocationInput = document.getElementById('user-location');
-  
-  const stepIndicators = document.querySelectorAll('.step-indicator');
-  const line12 = document.getElementById('line-1-2');
-  const line23 = document.getElementById('line-2-3');
 
   // Quick signup form on Hero
   const quickForm = document.getElementById('hero-quick-signup-form');
@@ -228,8 +222,8 @@ function initFormController() {
     });
   }
 
-  // Validate Step 1 inputs
-  function validateStep1() {
+  // Validate all inputs
+  function validateForm() {
     let isValid = true;
     
     // Name validation
@@ -253,13 +247,6 @@ function initFormController() {
       emailGroup.classList.remove('invalid');
     }
 
-    return isValid;
-  }
-
-  // Validate Step 2 inputs
-  function validateStep2() {
-    let isValid = true;
-    
     // Phone validation
     const phoneVal = userPhoneInput.value.trim();
     const phoneGroup = userPhoneInput.closest('.input-group');
@@ -284,36 +271,11 @@ function initFormController() {
     return isValid;
   }
 
-  // Step transitions
-  btnNext.addEventListener('click', () => {
-    if (validateStep1()) {
-      step1.classList.remove('active');
-      step2.classList.add('active');
-      
-      // Update Stepper
-      stepIndicators[0].classList.remove('active');
-      stepIndicators[0].classList.add('completed');
-      stepIndicators[1].classList.add('active');
-      line12.classList.add('active');
-    }
-  });
-
-  btnBack.addEventListener('click', () => {
-    step2.classList.remove('active');
-    step1.classList.add('active');
-    
-    // Update Stepper
-    stepIndicators[1].classList.remove('active');
-    stepIndicators[0].classList.remove('completed');
-    stepIndicators[0].classList.add('active');
-    line12.classList.remove('active');
-  });
-
   // Main Form Submit Handler
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     
-    if (!validateStep2()) {
+    if (!validateForm()) {
       return;
     }
 
@@ -347,18 +309,12 @@ function initFormController() {
       // Save to local storage
       safeStorage.setItem('aether_waitlist_user', JSON.stringify(userData));
       
-      // Complete stepper visualization
-      stepIndicators[1].classList.remove('active');
-      stepIndicators[1].classList.add('completed');
-      stepIndicators[2].classList.add('active');
-      line23.classList.add('active');
-
       renderTicket(userData);
       triggerConfetti();
     }, 1800);
   });
 
-  // Reset form back to step 1 (allows testing repeatedly)
+  // Reset form back to fresh state
   const btnReset = document.getElementById('btn-reset-form');
   if (btnReset) {
     btnReset.addEventListener('click', () => {
@@ -368,16 +324,6 @@ function initFormController() {
       // Reset forms container
       document.getElementById('ticket-result-container').classList.remove('active');
       form.style.display = 'block';
-      step1.classList.add('active');
-      step2.classList.remove('active');
-
-      // Reset Stepper UI
-      stepIndicators.forEach(ind => {
-        ind.classList.remove('active', 'completed');
-      });
-      stepIndicators[0].classList.add('active');
-      line12.classList.remove('active');
-      line23.classList.remove('active');
       
       // Reset button states
       btnSubmit.disabled = false;
@@ -574,17 +520,6 @@ function checkExistingRegistration() {
         safeStorage.removeItem('aether_waitlist_user');
         return;
       }
-
-      // Speed visualizer components to step 3 directly
-      const stepIndicators = document.querySelectorAll('.step-indicator');
-      const line12 = document.getElementById('line-1-2');
-      const line23 = document.getElementById('line-2-3');
-
-      stepIndicators[0].classList.add('completed');
-      stepIndicators[1].classList.add('completed');
-      stepIndicators[2].classList.add('active');
-      line12.classList.add('active');
-      line23.classList.add('active');
 
       renderTicket(userData);
     } catch (e) {

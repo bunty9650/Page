@@ -301,90 +301,53 @@
       </div>
 
       <div class="form-wrapper">
-        <!-- Form Steps Indicator -->
-        <div class="form-steps" id="form-stepper">
-          <div class="step-indicator active" data-step="1">
-            <span class="step-num">1</span>
-            <span class="step-label">Profile</span>
-          </div>
-          <div class="step-line" id="line-1-2"></div>
-          <div class="step-indicator" data-step="2">
-            <span class="step-num">2</span>
-            <span class="step-label">Role</span>
-          </div>
-          <div class="step-line" id="line-2-3"></div>
-          <div class="step-indicator" data-step="3">
-            <span class="step-num">3</span>
-            <span class="step-label">Ticket</span>
-          </div>
-        </div>
-
-        <!-- The Interactive Multi-step Form -->
+        <!-- The Interactive Waitlist Form -->
         <div class="form-container" id="waitlist-form-container">
           <form id="waitlist-form">
-            <!-- Step 1 Content -->
-            <div class="form-step active" id="form-step-1">
-              <h3 class="form-step-title">Tell us who you are</h3>
-              <p class="form-step-desc">Provide your basic details to set up your profile.</p>
+            <h3 class="form-step-title" style="text-align: center; margin-bottom: 0.5rem;">Join the Beta Waitlist</h3>
+            <p class="form-step-desc" style="text-align: center; margin-bottom: 2rem;">Provide your details below to secure your early access ticket.</p>
 
-              <div class="input-group">
-                <label for="user-name">Full Name</label>
-                <div class="input-wrapper">
-                  <input type="text" id="user-name" name="name" placeholder="John Doe" required minlength="2">
-                  <span class="input-icon">👤</span>
-                </div>
-                <span class="error-msg" id="name-error">Name must be at least 2 characters</span>
+            <div class="input-group">
+              <label for="user-name">Full Name</label>
+              <div class="input-wrapper">
+                <input type="text" id="user-name" name="name" placeholder="John Doe" required minlength="2">
+                <span class="input-icon">👤</span>
               </div>
-
-              <div class="input-group">
-                <label for="user-email">Work Email</label>
-                <div class="input-wrapper">
-                  <input type="email" id="user-email" name="email" placeholder="john@company.com" required>
-                  <span class="input-icon">✉️</span>
-                </div>
-                <span class="error-msg" id="email-error">Please enter a valid email address</span>
-              </div>
-
-              <div class="form-footer">
-                <button type="button" class="btn btn-primary btn-next" id="btn-goto-step2">
-                  <span>Continue</span>
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-              </div>
+              <span class="error-msg" id="name-error">Name must be at least 2 characters</span>
             </div>
 
-            <!-- Step 2 Content -->
-            <div class="form-step" id="form-step-2">
-              <h3 class="form-step-title">Additional Details</h3>
-              <p class="form-step-desc">Provide your contact number and location to finalize your registration.</p>
-
-              <div class="input-group">
-                <label for="user-phone">Phone Number</label>
-                <div class="input-wrapper">
-                  <input type="tel" id="user-phone" name="phone" placeholder="+1 (555) 000-0000" required>
-                  <span class="input-icon">📞</span>
-                </div>
-                <span class="error-msg" id="phone-error">Please enter a valid phone number</span>
+            <div class="input-group">
+              <label for="user-email">Work Email</label>
+              <div class="input-wrapper">
+                <input type="email" id="user-email" name="email" placeholder="john@company.com" required>
+                <span class="input-icon">✉️</span>
               </div>
+              <span class="error-msg" id="email-error">Please enter a valid email address</span>
+            </div>
 
-              <div class="input-group">
-                <label for="user-location">Location</label>
-                <div class="input-wrapper">
-                  <input type="text" id="user-location" name="location" placeholder="San Francisco, USA" required minlength="2">
-                  <span class="input-icon">📍</span>
-                </div>
-                <span class="error-msg" id="location-error">Location must be at least 2 characters</span>
+            <div class="input-group">
+              <label for="user-phone">Phone Number</label>
+              <div class="input-wrapper">
+                <input type="tel" id="user-phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                <span class="input-icon">📞</span>
               </div>
+              <span class="error-msg" id="phone-error">Please enter a valid phone number</span>
+            </div>
 
-              <div class="form-footer">
-                <button type="button" class="btn btn-ghost" id="btn-back-step1">Back</button>
-                <button type="submit" class="btn btn-primary" id="btn-submit-form">
-                  <span>Generate Access Ticket</span>
-                  <div class="spinner" id="form-spinner"></div>
-                </button>
+            <div class="input-group">
+              <label for="user-location">Location</label>
+              <div class="input-wrapper">
+                <input type="text" id="user-location" name="location" placeholder="San Francisco, USA" required minlength="2">
+                <span class="input-icon">📍</span>
               </div>
+              <span class="error-msg" id="location-error">Location must be at least 2 characters</span>
+            </div>
+
+            <div class="form-footer" style="justify-content: center; margin-top: 2rem;">
+              <button type="submit" class="btn btn-primary" id="btn-submit-form" style="width: 100%;">
+                <span>Generate Access Ticket</span>
+                <div class="spinner" id="form-spinner"></div>
+              </button>
             </div>
           </form>
 
