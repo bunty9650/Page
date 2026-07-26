@@ -2,12 +2,18 @@
    Aether Interactive Landing Page Logic
    ========================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeApp);
+} else {
+  initializeApp();
+}
+
+function initializeApp() {
   initMockDashboard();
   initFormController();
   initTicketInteraction();
   checkExistingRegistration();
-});
+}
 
 /* ==========================================
    1. Mock Workspace Dashboard Interactivity
@@ -302,7 +308,7 @@ function initFormController() {
       // Generate Queue and Referral values
       const randomId = Math.floor(10000 + Math.random() * 90000);
       const queuePos = `#AETH-${randomId}`;
-      const refLink = `https://aether.workspace/?ref=aeth-${randomId}`;
+      const refLink = `https://page-nine-mocha.vercel.app/?utm_source=aether&ref=aeth-${randomId}`;
       
       const userData = {
         name,
