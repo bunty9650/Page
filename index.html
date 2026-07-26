@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether | The Ambient AI Workspace of the Future</title>
+  <meta name="description" content="Aether orchestrates your apps, tasks, and ideas into a single, unified cognitive workspace. Join the beta to secure your early access.">
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="main-nav">
+    <div class="nav-container">
+      <a href="#" class="logo" id="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="14" stroke="url(#logo-grad-1)" stroke-width="2.5" />
+          <path d="M16 8V24" stroke="url(#logo-grad-2)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M8 16H24" stroke="url(#logo-grad-2)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="4" fill="url(#logo-grad-3)" />
+          <defs>
+            <linearGradient id="logo-grad-1" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#06b6d4" />
+              <stop offset="0.5" stop-color="#8b5cf6" />
+              <stop offset="1" stop-color="#ec4899" />
+            </linearGradient>
+            <linearGradient id="logo-grad-2" x1="16" y1="8" x2="16" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa" />
+              <stop offset="1" stop-color="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="logo-grad-3" x1="12" y1="12" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3b82f6" />
+              <stop offset="1" stop-color="#ec4899" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Aether</span>
+      </a>
+      <nav class="nav-links" id="nav-menu">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#preview" class="nav-link">Interactive Demo</a>
+        <a href="#waitlist-section" class="nav-link">Waitlist</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#waitlist-section" class="btn btn-secondary" id="nav-cta-btn">Join Beta</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-content">
+        <div class="badge-container">
+          <span class="hero-badge">Aether v1.0 Beta Access Now Open</span>
+        </div>
+        <h1 class="hero-title">
+          Intelligence, <span class="gradient-text">Ambiently Integrated.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Aether orchestrates your apps, tasks, and notes into a single cognitive workspace. It learns your workflow, automates the routine, and amplifies your focus.
+        </p>
+        <div class="hero-actions">
+          <form class="hero-quick-signup" id="hero-quick-signup-form">
+            <input type="email" placeholder="Enter your business email" required class="hero-input" id="hero-quick-email">
+            <button type="submit" class="btn btn-primary">
+              <span>Claim Early Access</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+        <div class="hero-social-proof">
+          <div class="avatars">
+            <span class="avatar" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&h=80&q=80')"></span>
+            <span class="avatar" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&h=80&q=80')"></span>
+            <span class="avatar" style="background-image: url('https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=80&h=80&q=80')"></span>
+            <span class="avatar" style="background-image: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=80&h=80&q=80')"></span>
+          </div>
+          <p class="social-proof-text">Joined by <strong>4,290+</strong> developers, designers, and creators.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Preview Section -->
+    <section class="preview-section" id="preview">
+      <div class="section-header">
+        <h2 class="section-title">Experience the Fluid Workspace</h2>
+        <p class="section-subtitle">Interact with the live simulation below to see how Aether acts as your second brain.</p>
+      </div>
+
+      <div class="dashboard-mockup" id="interactive-dashboard">
+        <!-- Mockup top bar -->
+        <div class="mockup-header">
+          <div class="window-controls">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="mockup-tab-bar">
+            <button class="mockup-tab active" data-tab="chat">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              AI Assistant
+            </button>
+            <button class="mockup-tab" data-tab="canvas">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+              Board View
+            </button>
+            <button class="mockup-tab" data-tab="tasks">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21-12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              Flow Checklist
+            </button>
+          </div>
+          <div class="mockup-status">
+            <span class="pulse-indicator"></span>
+            <span>Aether Connected</span>
+          </div>
+        </div>
+
+        <!-- Mockup Content Areas -->
+        <div class="mockup-body">
+          <!-- Chat Panel -->
+          <div class="mockup-panel active" id="panel-chat">
+            <div class="chat-container">
+              <div class="chat-messages" id="chat-messages-box">
+                <div class="message assistant">
+                  <div class="message-avatar">Æ</div>
+                  <div class="message-content">
+                    <p>Welcome to Aether. I've analyzed your workspace. You have 3 pending design reviews and a launch scheduled for this week. How can I assist you today?</p>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-suggestions">
+                <button class="suggestion-chip" data-prompt="Generate task list for Landing Page launch">Launch Tasks</button>
+                <button class="suggestion-chip" data-prompt="Synthesize research notes from yesterday">Summarize Notes</button>
+                <button class="suggestion-chip" data-prompt="Draft copy for our product announcement">Product Copy</button>
+              </div>
+              <form class="chat-input-area" id="mock-chat-form">
+                <input type="text" placeholder="Ask Aether to orchestrate..." class="chat-input" id="mock-chat-input" required autocomplete="off">
+                <button type="submit" class="chat-send-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Canvas Panel -->
+          <div class="mockup-panel" id="panel-canvas">
+            <div class="canvas-grid">
+              <div class="canvas-card" style="--accent: #a78bfa">
+                <div class="canvas-card-header">
+                  <span class="card-tag">Research</span>
+                  <span class="card-dots">•••</span>
+                </div>
+                <h3>Competitor Analysis</h3>
+                <p>Synthesized core differentiation matrices highlighting speed and ambient AI integrations.</p>
+                <div class="canvas-card-footer">
+                  <span class="card-time">Updated 2m ago</span>
+                  <div class="small-avatar-group">
+                    <span class="sm-avatar" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=40&h=40&q=80')"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="canvas-card" style="--accent: #06b6d4">
+                <div class="canvas-card-header">
+                  <span class="card-tag active">Design</span>
+                  <span class="card-dots">•••</span>
+                </div>
+                <h3>Dark UI System</h3>
+                <p>Designed glowing border states, interactive ticket variables, and HSL palette adjustments.</p>
+                <div class="canvas-card-footer">
+                  <span class="card-time">Updated 10m ago</span>
+                  <div class="small-avatar-group">
+                    <span class="sm-avatar" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=40&h=40&q=80')"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="canvas-card" style="--accent: #f43f5e">
+                <div class="canvas-card-header">
+                  <span class="card-tag alert">Marketing</span>
+                  <span class="card-dots">•••</span>
+                </div>
+                <h3>Launch Plan v2</h3>
+                <p>Finalizing beta access lists, referral tickets, and email marketing sequencing logic.</p>
+                <div class="canvas-card-footer">
+                  <span class="card-time">Updated 1h ago</span>
+                  <div class="small-avatar-group">
+                    <span class="sm-avatar" style="background-image: url('https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=40&h=40&q=80')"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks Panel -->
+          <div class="mockup-panel" id="panel-tasks">
+            <div class="tasks-container">
+              <div class="tasks-left">
+                <h3>Launch Sequence</h3>
+                <ul class="mock-task-list">
+                  <li>
+                    <label class="task-item">
+                      <input type="checkbox" checked class="task-checkbox">
+                      <span class="task-label-text">Deploy marketing landing page assets</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="task-item">
+                      <input type="checkbox" checked class="task-checkbox">
+                      <span class="task-label-text">Connect ticket registration database hooks</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="task-item">
+                      <input type="checkbox" class="task-checkbox" id="interactive-task-1">
+                      <span class="task-label-text">Complete Aether Dashboard alpha testing</span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="task-item">
+                      <input type="checkbox" class="task-checkbox" id="interactive-task-2">
+                      <span class="task-label-text">Release early access tickets to waiting list</span>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+              <div class="tasks-right">
+                <div class="progress-ring-container">
+                  <svg class="progress-ring" width="120" height="120">
+                    <circle class="progress-ring-bg" stroke="#1e1e2f" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" />
+                    <circle class="progress-ring-bar" id="tasks-progress-bar" stroke="url(#progress-grad)" stroke-width="8" stroke-dasharray="314.16" stroke-dashoffset="157.08" fill="transparent" r="50" cx="60" cy="60" stroke-linecap="round" />
+                    <defs>
+                      <linearGradient id="progress-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#06b6d4" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="progress-text">
+                    <span id="progress-percent">50%</span>
+                    <small>Completed</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <h2 class="section-title">Designed for Your Flow</h2>
+        <p class="section-subtitle">Aether integrates quietly into your environment, eliminating tab switching and busywork.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="--icon-color: #8b5cf6">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 7.54 16.59c-.24.25-.61.35-.95.24a10 10 0 0 0-13.18 0c-.34.11-.71.01-.95-.24A10 10 0 0 1 12 2Z"/><path d="M12 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 17v5"/></svg>
+          </div>
+          <h3>Context-Aware Assistant</h3>
+          <p>Aether lives in the background of your OS, listening to active files and windows to offer instant, contextually relevant assistance.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="--icon-color: #06b6d4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          </div>
+          <h3>Infinite Canvas Workspace</h3>
+          <p>Organize designs, code blocks, terminal outputs, and notes side-by-side. Layouts adapt dynamically to your task.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="--icon-color: #ec4899">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <h3>Synchronized Execution</h3>
+          <p>Convert conceptual board elements directly into code repositories, task lists, or design tokens with a single click.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist Section with Lead Collection Form -->
+    <section class="waitlist-section" id="waitlist-section">
+      <div class="section-header">
+        <h2 class="section-title">Secure Early Access</h2>
+        <p class="section-subtitle">Spaces are limited. Register below to receive your customized Aether Access ticket and referral link.</p>
+      </div>
+
+      <div class="form-wrapper">
+        <!-- Form Steps Indicator -->
+        <div class="form-steps" id="form-stepper">
+          <div class="step-indicator active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-label">Profile</span>
+          </div>
+          <div class="step-line" id="line-1-2"></div>
+          <div class="step-indicator" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-label">Role</span>
+          </div>
+          <div class="step-line" id="line-2-3"></div>
+          <div class="step-indicator" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-label">Ticket</span>
+          </div>
+        </div>
+
+        <!-- The Interactive Multi-step Form -->
+        <div class="form-container" id="waitlist-form-container">
+          <form id="waitlist-form">
+            <!-- Step 1 Content -->
+            <div class="form-step active" id="form-step-1">
+              <h3 class="form-step-title">Tell us who you are</h3>
+              <p class="form-step-desc">Provide your basic details to set up your profile.</p>
+
+              <div class="input-group">
+                <label for="user-name">Full Name</label>
+                <div class="input-wrapper">
+                  <input type="text" id="user-name" name="name" placeholder="John Doe" required minlength="2">
+                  <span class="input-icon">👤</span>
+                </div>
+                <span class="error-msg" id="name-error">Name must be at least 2 characters</span>
+              </div>
+
+              <div class="input-group">
+                <label for="user-email">Work Email</label>
+                <div class="input-wrapper">
+                  <input type="email" id="user-email" name="email" placeholder="john@company.com" required>
+                  <span class="input-icon">✉️</span>
+                </div>
+                <span class="error-msg" id="email-error">Please enter a valid email address</span>
+              </div>
+
+              <div class="form-footer">
+                <button type="button" class="btn btn-primary btn-next" id="btn-goto-step2">
+                  <span>Continue</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 Content -->
+            <div class="form-step" id="form-step-2">
+              <h3 class="form-step-title">Additional Details</h3>
+              <p class="form-step-desc">Provide your contact number and location to finalize your registration.</p>
+
+              <div class="input-group">
+                <label for="user-phone">Phone Number</label>
+                <div class="input-wrapper">
+                  <input type="tel" id="user-phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                  <span class="input-icon">📞</span>
+                </div>
+                <span class="error-msg" id="phone-error">Please enter a valid phone number</span>
+              </div>
+
+              <div class="input-group">
+                <label for="user-location">Location</label>
+                <div class="input-wrapper">
+                  <input type="text" id="user-location" name="location" placeholder="San Francisco, USA" required minlength="2">
+                  <span class="input-icon">📍</span>
+                </div>
+                <span class="error-msg" id="location-error">Location must be at least 2 characters</span>
+              </div>
+
+              <div class="form-footer">
+                <button type="button" class="btn btn-ghost" id="btn-back-step1">Back</button>
+                <button type="submit" class="btn btn-primary" id="btn-submit-form">
+                  <span>Generate Access Ticket</span>
+                  <div class="spinner" id="form-spinner"></div>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Step 3: Access Ticket Result (Hidden initially) -->
+          <div class="ticket-result" id="ticket-result-container">
+            <div class="confetti-container" id="confetti-holder"></div>
+            
+            <div class="success-message">
+              <span class="success-icon">🎉</span>
+              <h3>You are in the Queue!</h3>
+              <p>Your custom access pass has been compiled and registered. Share it to move up the queue.</p>
+            </div>
+
+            <!-- Glowing Digital Pass Ticket -->
+            <div class="ticket-card-3d-wrapper" id="ticket-interactive-card">
+              <div class="ticket-card">
+                <!-- Glowing holographic shine -->
+                <div class="ticket-shine"></div>
+                
+                <div class="ticket-card-inner">
+                  <!-- Ticket Header -->
+                  <div class="ticket-header">
+                    <div class="ticket-logo">
+                      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" />
+                        <circle cx="16" cy="16" r="4" fill="currentColor" />
+                      </svg>
+                      <span>AETHER</span>
+                    </div>
+                    <div class="ticket-badge">BETA ACCESS</div>
+                  </div>
+
+                  <!-- Ticket Body -->
+                  <div class="ticket-body">
+                    <div class="ticket-info-group">
+                      <small>HOLDER</small>
+                      <h4 id="ticket-holder-name">Jane Doe</h4>
+                    </div>
+
+                    <div class="ticket-info-group">
+                      <small>EMAIL ADDRESS</small>
+                      <p id="ticket-holder-email">jane@example.com</p>
+                    </div>
+
+                    <div class="ticket-row">
+                      <div class="ticket-info-group">
+                        <small>PHONE NUMBER</small>
+                        <p id="ticket-holder-phone">+1 (555) 000-0000</p>
+                      </div>
+                      <div class="ticket-info-group">
+                        <small>LOCATION</small>
+                        <p id="ticket-holder-location">San Francisco, USA</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Ticket Divider (Notched Line) -->
+                  <div class="ticket-divider">
+                    <div class="notch notch-left"></div>
+                    <div class="dashed-line"></div>
+                    <div class="notch notch-right"></div>
+                  </div>
+
+                  <!-- Ticket Footer -->
+                  <div class="ticket-footer">
+                    <div class="ticket-queue">
+                      <small>QUEUE POSITION</small>
+                      <h3 id="ticket-queue-number">#AETH-04928</h3>
+                    </div>
+                    <div class="ticket-qr" id="ticket-qrcode">
+                      <!-- Simulated QR code via CSS grid or inline SVG -->
+                      <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" id="qr-svg-placeholder">
+                        <rect width="60" height="60" fill="#0b0b14"/>
+                        <!-- QR code patterns -->
+                        <rect x="4" y="4" width="16" height="16" fill="#06b6d4"/>
+                        <rect x="8" y="8" width="8" height="8" fill="#0b0b14"/>
+                        
+                        <rect x="40" y="4" width="16" height="16" fill="#06b6d4"/>
+                        <rect x="44" y="8" width="8" height="8" fill="#0b0b14"/>
+                        
+                        <rect x="4" y="40" width="16" height="16" fill="#06b6d4"/>
+                        <rect x="8" y="44" width="8" height="8" fill="#0b0b14"/>
+
+                        <rect x="24" y="24" width="12" height="12" fill="#8b5cf6"/>
+                        
+                        <rect x="24" y="4" width="8" height="8" fill="#06b6d4"/>
+                        <rect x="32" y="12" width="4" height="8" fill="#8b5cf6"/>
+                        <rect x="40" y="24" width="8" height="4" fill="#a78bfa"/>
+                        <rect x="48" y="28" width="8" height="8" fill="#06b6d4"/>
+                        <rect x="12" y="24" width="8" height="8" fill="#8b5cf6"/>
+                        <rect x="4" y="32" width="8" height="4" fill="#06b6d4"/>
+                        <rect x="24" y="40" width="12" height="4" fill="#a78bfa"/>
+                        <rect x="28" y="48" width="8" height="8" fill="#8b5cf6"/>
+                        <rect x="40" y="40" width="8" height="16" fill="#a78bfa"/>
+                        <rect x="52" y="40" width="4" height="4" fill="#06b6d4"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Referral Link and Actions -->
+            <div class="ticket-actions">
+              <div class="referral-box">
+                <small>YOUR REFERRAL LINK</small>
+                <div class="referral-input-wrapper">
+                  <input type="text" readonly id="referral-link" value="https://aether.workspace/?ref=aeth-59281">
+                  <button class="btn btn-secondary btn-sm" id="btn-copy-ref">Copy</button>
+                </div>
+                <span class="toast-alert" id="copy-toast">Referral link copied!</span>
+              </div>
+              
+              <div class="actions-row">
+                <button class="btn btn-secondary" id="btn-download-ticket">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Download Pass</span>
+                </button>
+                <button class="btn btn-ghost" id="btn-reset-form">Register Another</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" />
+            <circle cx="16" cy="16" r="4" fill="currentColor" />
+          </svg>
+          <span>Aether</span>
+        </a>
+        <p>Designing the operating model for collaborative, ambient intelligence.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#preview">Interactive Demo</a>
+          <a href="#waitlist-section">Waitlist</a>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <a href="#">Security</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aether Labs Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
