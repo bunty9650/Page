@@ -549,88 +549,92 @@
   <!-- Copy this entire script block into your webpage HTML (before </body>) -->
   <script>
   (function() {
-    const SESSION_KEY = 'skytrack_active_tracking_session';
-    const LEADS_KEY = 'skytrack_simple_leads';
+    try {
+      const SESSION_KEY = 'skytrack_active_tracking_session';
+      const LEADS_KEY = 'skytrack_simple_leads';
 
-    captureAttribution();
+      captureAttribution();
 
-    function captureAttribution() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const utmSource = urlParams.get('utm_source');
+      function captureAttribution() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const utmSource = urlParams.get('utm_source');
 
-      if (utmSource) {
-        const session = {
-          campaign: utmSource,
-          landingPage: window.location.href,
-          timestamp: new Date().toISOString()
-        };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      } else if (!localStorage.getItem(SESSION_KEY)) {
-        const session = {
-          campaign: 'direct',
-          landingPage: window.location.href,
-          timestamp: new Date().toISOString()
-        };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        if (utmSource) {
+          const session = {
+            campaign: utmSource,
+            landingPage: window.location.href,
+            timestamp: new Date().toISOString()
+          };
+          localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        } else if (!localStorage.getItem(SESSION_KEY)) {
+          const session = {
+            campaign: 'direct',
+            landingPage: window.location.href,
+            timestamp: new Date().toISOString()
+          };
+          localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        }
       }
-    }
 
-    window.addEventListener('submit', function(event) {
-      const form = event.target;
-      const inputs = form.querySelectorAll('input, select, textarea');
-      let nameVal = ''; let emailVal = ''; let phoneVal = '';
-      const allFields = {};
+      window.addEventListener('submit', function(event) {
+        const form = event.target;
+        const inputs = form.querySelectorAll('input, select, textarea');
+        let nameVal = ''; let emailVal = ''; let phoneVal = '';
+        const allFields = {};
 
-      inputs.forEach((input, index) => {
-        const name = (input.name || '').toLowerCase();
-        const id = (input.id || '').toLowerCase();
-        const type = (input.type || '').toLowerCase();
-        const placeholder = (input.placeholder || '').toLowerCase();
-        const fieldKey = input.name || input.id || input.placeholder || "field_" + (type || "input") + "_" + (index + 1);
+        inputs.forEach((input, index) => {
+          const name = (input.name || '').toLowerCase();
+          const id = (input.id || '').toLowerCase();
+          const type = (input.type || '').toLowerCase();
+          const placeholder = (input.placeholder || '').toLowerCase();
+          const fieldKey = input.name || input.id || input.placeholder || "field_" + (type || "input") + "_" + (index + 1);
 
-        if (input.value && type !== 'submit') {
-          allFields[fieldKey] = input.value;
-        }
-        if (name.includes('name') || id.includes('name') || placeholder.includes('name') || type === 'text') {
-          if (!nameVal && input.value) nameVal = input.value;
-        }
-        if (name.includes('email') || id.includes('email') || type === 'email' || placeholder.includes('email')) {
-          if (!emailVal && input.value) emailVal = input.value;
-        }
-        if (name.includes('phone') || name.includes('tel') || name.includes('contact') || type === 'tel' || id.includes('phone') || placeholder.includes('phone')) {
-          if (!phoneVal && input.value) phoneVal = input.value;
+          if (input.value && type !== 'submit') {
+            allFields[fieldKey] = input.value;
+          }
+          if (name.includes('name') || id.includes('name') || placeholder.includes('name') || type === 'text') {
+            if (!nameVal && input.value) nameVal = input.value;
+          }
+          if (name.includes('email') || id.includes('email') || type === 'email' || placeholder.includes('email')) {
+            if (!emailVal && input.value) emailVal = input.value;
+          }
+          if (name.includes('phone') || name.includes('tel') || name.includes('contact') || type === 'tel' || id.includes('phone') || placeholder.includes('phone')) {
+            if (!phoneVal && input.value) phoneVal = input.value;
+          }
+        });
+
+        if (nameVal || emailVal || phoneVal) {
+          let session = { campaign: 'direct', landingPage: window.location.href };
+          try {
+            const stored = localStorage.getItem(SESSION_KEY);
+            if (stored) session = JSON.parse(stored);
+          } catch(e) {}
+
+          const formSectionId = form.id || form.name || 'unnamed_form_section';
+          const leadId = 'LD-' + (Math.floor(Math.random() * 900) + 100);
+          const newLead = {
+            id: leadId,
+            name: nameVal.trim() || 'Anonymous Lead',
+            email: emailVal.trim() || 'No Email',
+            phone: phoneVal.trim() || 'No Phone',
+            campaign: session.campaign,
+            landingPage: window.location.href,
+            formId: formSectionId,
+            formFields: allFields,
+            createdDate: new Date().toISOString()
+          };
+
+          try {
+            const leadsData = localStorage.getItem(LEADS_KEY);
+            const leads = leadsData ? JSON.parse(leadsData) : [];
+            leads.unshift(newLead);
+            localStorage.setItem(LEADS_KEY, JSON.stringify(leads));
+          } catch (err) {}
         }
       });
-
-      if (nameVal || emailVal || phoneVal) {
-        let session = { campaign: 'direct', landingPage: window.location.href };
-        try {
-          const stored = localStorage.getItem(SESSION_KEY);
-          if (stored) session = JSON.parse(stored);
-        } catch(e) {}
-
-        const formSectionId = form.id || form.name || 'unnamed_form_section';
-        const leadId = 'LD-' + (Math.floor(Math.random() * 900) + 100);
-        const newLead = {
-          id: leadId,
-          name: nameVal.trim() || 'Anonymous Lead',
-          email: emailVal.trim() || 'No Email',
-          phone: phoneVal.trim() || 'No Phone',
-          campaign: session.campaign,
-          landingPage: window.location.href,
-          formId: formSectionId,
-          formFields: allFields,
-          createdDate: new Date().toISOString()
-        };
-
-        try {
-          const leadsData = localStorage.getItem(LEADS_KEY);
-          const leads = leadsData ? JSON.parse(leadsData) : [];
-          leads.unshift(newLead);
-          localStorage.setItem(LEADS_KEY, JSON.stringify(leads));
-        } catch (err) {}
-      }
-    });
+    } catch (e) {
+      console.warn('Skytrack deactivated:', e.message);
+    }
   })();
   </script>
 </body>

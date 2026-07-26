@@ -8,6 +8,30 @@ if (document.readyState === 'loading') {
   initializeApp();
 }
 
+const safeStorage = {
+  getItem(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  },
+  setItem(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      // ignore
+    }
+  },
+  removeItem(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {
+      // ignore
+    }
+  }
+};
+
 function initializeApp() {
   initMockDashboard();
   initFormController();
@@ -321,7 +345,7 @@ function initFormController() {
       };
 
       // Save to local storage
-      localStorage.setItem('aether_waitlist_user', JSON.stringify(userData));
+      safeStorage.setItem('aether_waitlist_user', JSON.stringify(userData));
       
       // Complete stepper visualization
       stepIndicators[1].classList.remove('active');
@@ -338,7 +362,7 @@ function initFormController() {
   const btnReset = document.getElementById('btn-reset-form');
   if (btnReset) {
     btnReset.addEventListener('click', () => {
-      localStorage.removeItem('aether_waitlist_user');
+      safeStorage.removeItem('aether_waitlist_user');
       form.reset();
       
       // Reset forms container
@@ -540,14 +564,14 @@ function triggerConfetti() {
    6. Check for pre-existing waitlist data
    ========================================== */
 function checkExistingRegistration() {
-  const savedData = localStorage.getItem('aether_waitlist_user');
+  const savedData = safeStorage.getItem('aether_waitlist_user');
   if (savedData) {
     try {
       const userData = JSON.parse(savedData);
       
       // If legacy format, discard and restart registration
       if (!userData.phone || !userData.location) {
-        localStorage.removeItem('aether_waitlist_user');
+        safeStorage.removeItem('aether_waitlist_user');
         return;
       }
 
